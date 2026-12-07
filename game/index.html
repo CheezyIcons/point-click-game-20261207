@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tide-Glass Observatory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2310182b' stroke='%23d9a75a' stroke-width='2'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='%23f2cb85'>☀</text></svg>" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <header id="top-bar">
+      <div class="brand">
+        <span class="brand-glyph" aria-hidden="true">&#9788;</span>
+        <span class="brand-title">The Tide-Glass Observatory</span>
+        <span id="scene-badge" class="scene-badge">Cliffside Courtyard</span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-hotspots" class="hud-btn" type="button" title="Highlight usable hotspots (H)">
+          Hotspots <kbd>H</kbd>
+        </button>
+        <button id="btn-sound" class="hud-btn" type="button" title="Toggle sound (M)">
+          Sound: On
+        </button>
+        <button id="btn-help" class="hud-btn" type="button" title="Controls &amp; Journal (?)">
+          Journal <kbd>?</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="The Tide-Glass Observatory game canvas"></canvas>
+
+      <div id="hover-pill" class="hover-pill hidden" role="status" aria-live="polite">
+        <span id="hover-verb" class="hover-verb">Examine</span>
+        <span id="hover-name" class="hover-name">Tide-Sundial</span>
+      </div>
+
+      <section id="dialogue-panel" class="dialogue-panel hidden" aria-live="polite">
+        <div class="dialogue-header">
+          <span id="dialogue-speaker" class="dialogue-speaker">Keeper Bramwell</span>
+          <span class="dialogue-hint">Click or press <kbd>Space</kbd> to continue</span>
+        </div>
+        <p id="dialogue-text" class="dialogue-text"></p>
+        <div id="dialogue-choices" class="dialogue-choices hidden"></div>
+      </section>
+
+      <div id="title-overlay" class="modal-overlay">
+        <div class="modal-card title-card">
+          <div class="modal-eyebrow">A Hand-Painted Point &amp; Click Adventure</div>
+          <h1 class="modal-title">The Tide-Glass Observatory</h1>
+          <p class="modal-subtitle">
+            The spring-tide rises beneath Fenwick Crag, and the observatory's beacon has gone dark.
+            Explore the cliffs, speak with Keeper Bramwell, and rekindle the Astrolabe before midnight.
+          </p>
+          <div class="controls-strip">
+            <span><strong>Click</strong> Walk &amp; Interact</span>
+            <span><strong>Tab / Enter</strong> Cycle &amp; Use</span>
+            <span><strong>WASD / Arrows</strong> Walk</span>
+            <span><strong>H</strong> Peek Hotspots</span>
+          </div>
+          <button id="btn-start" class="primary-btn" type="button">Begin Investigation</button>
+        </div>
+      </div>
+
+      <div id="journal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-eyebrow">Cartographer's Journal</div>
+          <h2 class="modal-title">Notes &amp; Controls</h2>
+          <ul id="journal-notes" class="journal-list"></ul>
+          <div class="controls-strip">
+            <span><strong>Left Click</strong> Walk / Examine / Use</span>
+            <span><strong>1–6</strong> Select Item</span>
+            <span><strong>Esc</strong> Cancel Item / Close</span>
+          </div>
+          <button id="btn-close-journal" class="primary-btn" type="button">Resume</button>
+        </div>
+      </div>
+
+      <div id="victory-overlay" class="modal-overlay hidden">
+        <div class="modal-card title-card">
+          <div class="modal-eyebrow">Beacon Rekindled</div>
+          <h2 class="modal-title">The Tide-Glass Shines Again</h2>
+          <p id="victory-summary" class="modal-subtitle">
+            A golden-cyan beam cuts through the twilight squall. Far below, the harbor bells answer in relief.
+          </p>
+          <div id="victory-stats" class="controls-strip"></div>
+          <button id="btn-replay" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="inventory-bar" aria-label="Inventory">
+      <div class="inv-label">
+        <span>Satchel</span>
+        <span id="active-item-hint" class="active-item-hint">Select an item to use on the scene</span>
+      </div>
+      <div id="inventory-slots" class="inventory-slots"></div>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
